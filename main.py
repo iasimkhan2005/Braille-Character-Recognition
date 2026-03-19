@@ -1,5 +1,5 @@
 from imageprocess import extract_braille_patterns
-
+from binaryToEnglish import decode_lines, check_accuracy
 
 
 def main():
@@ -13,7 +13,12 @@ def main():
         for cell_no, pattern in enumerate(line, start=1):
             print(f"  Cell {cell_no}: {pattern}")
 
-   
+    decoded_text = decode_lines(all_patterns)
+
+    print("\n=== Decoded English Text ===")
+    print(decoded_text)
+
+    check_accuracy(decoded_text)
 
 
 if __name__ == "__main__":
